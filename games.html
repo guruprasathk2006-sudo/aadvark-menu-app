@@ -1,0 +1,143 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Game Spot | Aardvark Cafe</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#fff;background:linear-gradient(160deg,#7b2ff7,#f107a3 55%,#ff9a3c) fixed;padding:max(14px,env(safe-area-inset-top)) 14px max(18px,env(safe-area-inset-bottom));text-align:center}
+.w{max-width:460px;margin:0 auto}
+h1{margin:6px 0 2px;font-size:34px;text-shadow:0 4px 0 rgba(0,0,0,.22)}.sub{opacity:.95;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gc{border:0;border-radius:24px;padding:18px 10px;background:rgba(255,255,255,.95);color:#3b1a6b;font-family:inherit;box-shadow:0 8px 0 rgba(0,0,0,.18);text-decoration:none;display:block}
+.gc:active{transform:translateY(4px);box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.gc i{display:block;font-style:normal;font-size:46px;margin-bottom:4px}.gc b{display:block;font-size:17px}.gc span{display:block;font-size:13px;opacity:.75;margin-top:3px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.b{border:0;border-radius:99px;background:rgba(255,255,255,.95);color:#3b1a6b;font:700 15px inherit;font-family:inherit;padding:9px 16px;text-decoration:none;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+#gt{font-size:22px;font-weight:800;text-shadow:0 3px 0 rgba(0,0,0,.2)}
+.hud{font-weight:800;font-size:19px;margin:6px 0 10px;text-shadow:0 2px 0 rgba(0,0,0,.2);min-height:26px}
+canvas{width:100%;max-width:360px;border-radius:22px;background:rgba(255,255,255,.2);box-shadow:0 10px 30px rgba(0,0,0,.3);touch-action:none}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.mc{aspect-ratio:1;border:0;border-radius:16px;font-size:34px;background:#fff;color:#3b1a6b;box-shadow:0 5px 0 rgba(0,0,0,.2);font-family:inherit;transition:transform .2s}
+.mc.o{background:#ffd166;transform:rotateY(0)}.mc.d{background:#06d6a0}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:340px;margin:0 auto}
+.hole{aspect-ratio:1;border:0;border-radius:50%;background:radial-gradient(#5a3a1e 55%,#3a2410);font-size:48px;box-shadow:inset 0 8px 0 rgba(0,0,0,.35),0 4px 0 rgba(255,255,255,.3)}
+.hole.up{animation:pp .15s}@keyframes pp{from{transform:scale(.6)}to{transform:scale(1)}}
+.wheel{width:280px;height:280px;border-radius:50%;margin:18px auto 8px;position:relative;border:8px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform 4s cubic-bezier(.12,.7,.1,1)}
+.wl{position:absolute;left:50%;top:50%;margin:-16px 0 0 -16px;width:32px;height:32px;font-size:28px;line-height:32px}
+.ptr{font-size:38px;margin-bottom:-26px;position:relative;z-index:2;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3))}
+.big{font-size:24px;font-weight:800;min-height:34px;margin:10px 0 2px;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.ov{background:#fff;color:#3b1a6b;border-radius:24px;padding:22px 18px;margin:16px auto 0;max-width:340px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.ov h2{margin:0 0 6px}.ov p{margin:0 0 14px}
+.pk{background:#f107a3;color:#fff}
+.ft{margin-top:22px;font-size:14px}.ft a{color:#fff;font-weight:700}
+.lk{opacity:.55;filter:grayscale(.7)}.pad{display:grid;grid-template-columns:repeat(3,68px);grid-template-rows:repeat(2,56px);gap:8px;justify-content:center;margin-top:10px}.pad button{border:0;border-radius:18px;font-size:26px;background:#fff;color:#3b1a6b;box-shadow:0 5px 0 rgba(0,0,0,.2);touch-action:manipulation}.pad button:active{transform:translateY(3px)}.tt{position:fixed;left:50%;top:18px;transform:translateX(-50%);background:#fff;color:#3b1a6b;font-weight:800;padding:10px 18px;border-radius:99px;box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:9;white-space:nowrap}[hidden]{display:none!important}
+</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&display=swap" rel="stylesheet"><style>
+body{background:radial-gradient(900px 520px at 50% -8%,rgba(184,138,68,.3),transparent 70%),#16130e fixed;color:#f4efe7;font-family:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+h1{font-family:'Fraunces',Georgia,serif;font-weight:400;letter-spacing:-.02em;text-shadow:none;font-size:42px}.sub{color:#b9b2a5}
+.gc{background:#f4efe7;color:#16130e;border-radius:20px;box-shadow:0 1px 0 rgba(255,255,255,.1);transition:.25s}.gc:active{transform:scale(.98);box-shadow:none}.gc b{font-family:'Fraunces',Georgia,serif;font-weight:500;font-size:19px}.gc span{color:#6d665b;opacity:1}
+.gc.lk{background:#211d16;color:#8a8376;opacity:1;filter:none;border:1px solid #2f2a21}.gc.lk span{color:#6d665b}
+.b{background:#f4efe7;color:#16130e;box-shadow:none;font-weight:500}.b.pk{background:#b88a44;color:#16130e}
+#gt{font-family:'Fraunces',Georgia,serif;font-weight:500;text-shadow:none}.hud,.big{text-shadow:none;color:#f4efe7;font-weight:600}
+canvas{background:#f4efe7;border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.mc{background:#f4efe7;color:#16130e;box-shadow:none;border-radius:14px}.mc.o{background:#e6c88a}.mc.d{background:#9cb7a6}
+.hole{box-shadow:inset 0 8px 0 rgba(0,0,0,.4),0 0 0 3px #2f2a21}
+.wheel{border-color:#f4efe7;box-shadow:0 24px 60px rgba(0,0,0,.55)}
+.ov{background:#f4efe7;border-radius:22px}.ov h2{font-family:'Fraunces',Georgia,serif;font-weight:500}
+.pad button{background:#f4efe7;color:#16130e;box-shadow:none;border-radius:16px}.pad button:active{transform:scale(.94)}
+.tt{background:#b88a44;color:#16130e}.ft,.ft a{color:#b9b2a5}.ft a{font-weight:500}
+</style></head><body><div class="w">
+<div id="hub"><h1>🎮 Game Spot</h1><p class="sub">Play while you wait for your food!</p><p class="sub" id="pg" style="font-weight:700"></p><div class="grid" id="gr"></div>
+<div class="ft">Aardvark Cafe · Tuticorin · <a href="index.html">Home</a> · <a href="menu.html">Menu</a><br><a href="#" id="rs" style="font-weight:400;opacity:.7;font-size:12px">Reset progress</a></div></div>
+<div id="play" hidden><div class="bar"><button class="b" id="bk">← Games</button><span id="gt"></span><span style="width:80px"></span></div><div id="stage"></div></div>
+</div>
+<script>
+const $=s=>document.querySelector(s),mk=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e},R=a=>a[Math.random()*a.length|0];
+let stop=null,cur=null;
+const best=(k,v)=>{try{const o=+localStorage.getItem(k)||0;if(v!=null&&v>o)localStorage.setItem(k,v);return Math.max(o,v||0)}catch(e){return v||0}};
+const bl=(i,l)=>{try{const k='bl'+i,o=+localStorage.getItem(k)||0;if(l>o)localStorage.setItem(k,l);return Math.max(o,l)}catch(e){return l}};
+function toast(m){const t=mk('div','tt',m);document.body.append(t);setTimeout(()=>t.remove(),2400)}
+const G=[{ic:'🧩',n:"Aardy's Maze",d:'Endless mazes, bigger each level',f:maze},
+ {ic:'🃏',n:'Food Match',d:'More pairs every level',f:memory},
+ {ic:'🧺',n:'Feed Aardy',d:'Faster every level',f:feed},
+ {ic:'🐜',n:'Whack-an-Ant',d:'Beat the target to level up',f:whack},
+ {ic:'🎡',n:'What Should I Eat?',d:'Spin as much as you like',f:spin}];
+let U=0;try{U=+localStorage.getItem('gsU')||0}catch(e){}
+function done(i){if(i+1>U){U=i+1;try{localStorage.setItem('gsU',U)}catch(e){}toast(i<4?'🔓 Next game unlocked!':'🏆 All games unlocked!')}}
+function renderHub(){const g=$('#gr');g.innerHTML='';$('#pg').textContent=U>=5?'🏆 All games unlocked!':'Reach Level 3 in a game to unlock the next one';
+ G.forEach((x,i)=>{const ok=i<=U,e=mk('button','gc'+(ok?'':' lk'),ok?'<i>'+x.ic+'</i><b>'+x.n+'</b><span>'+(bl(i,0)?'⭐ Best: Level '+bl(i,0):x.d)+'</span>':'<i>🔒</i><b>'+x.n+'</b><span>Reach Level 3 in '+G[i-1].n+' to unlock</span>');if(ok)e.onclick=()=>open(i);g.append(e)})}
+function hub(){stop&&stop();stop=null;$('#play').hidden=true;$('#hub').hidden=false;renderHub()}
+function open(i){stop&&stop();cur=i;const g=G[i];$('#hub').hidden=true;$('#play').hidden=false;$('#gt').textContent=g.n;const s=$('#stage');s.innerHTML='';stop=g.f(s)||null}
+$('#bk').onclick=hub;$('#rs').onclick=e=>{e.preventDefault();U=0;try{localStorage.removeItem('gsU');for(let k=0;k<5;k++)localStorage.removeItem('bl'+k)}catch(x){}renderHub()};
+function over(s,t,p,ok){const o=mk('div','ov','<h2>'+t+'</h2><p>'+p+'</p>'),add=(l,f,c)=>{const b=mk('button','b'+(c?' pk':''),l);b.style.margin='4px';b.onclick=f;o.append(b)};
+ if(ok){done(cur);if(cur<4)add('Next game ➜',()=>open(cur+1),1)}else add('Try again',()=>open(cur),1);add('All games',hub);s.append(o)}
+renderHub();
+function maze(s){const SZ=440,dpr=Math.min(2,devicePixelRatio||1),LV=[[6,5],[8,7],[10,9]],N=1,E=2,So=4,W=8,DX={1:0,2:1,4:0,8:-1},DY={1:-1,2:0,4:1,8:0},OP={1:4,2:8,4:1,8:2},AL=[1,2,4,8],
+ DS=[['🍕','Pizza'],['🍔','Burger'],['🍰','Cake'],['🍩','Donut'],['🧁','Cupcake'],['🍟','Fries'],['☕','Coffee'],['🥤','Milkshake'],['🍝','Pasta'],['🥪','Sandwich']];
+ const hd=mk('div','hud'),c=mk('canvas'),m=mk('div','big'),pd=mk('div','pad');c.width=c.height=SZ*dpr;const x=c.getContext('2d');x.scale(dpr,dpr);s.append(hd,c,m,pd);
+ let lv=0,n,cs,g,fd,got,tot,mvs,gx,gy,tx,ty,px,py,an,au,fc=1,dn,af;
+ const rn=a=>Math.floor(Math.random()*a);
+ function start(){n=Math.min(6+lv,12);tot=Math.min(5+lv,14);bl(cur,lv+1);cs=SZ/n;g=Array(n*n).fill(0);const seen=new Set([0]),st=[0];
+  while(st.length){const q=st[st.length-1],a=q%n,b=(q/n)|0,o=AL.filter(d=>{const u=a+DX[d],v=b+DY[d];return u>=0&&v>=0&&u<n&&v<n&&!seen.has(v*n+u)});
+   if(!o.length){st.pop();continue}const d=o[rn(o.length)],k=(b+DY[d])*n+a+DX[d];g[q]|=d;g[k]|=OP[d];seen.add(k);st.push(k)}
+  for(let i=0;i<n;i++){const q=rn(n*n),a=q%n,b=(q/n)|0,d=[E,So][rn(2)];if(a+DX[d]<n&&b+DY[d]<n){g[q]|=d;g[(b+DY[d])*n+a+DX[d]]|=OP[d]}}
+  const cl=[];for(let i=1;i<n*n;i++)cl.push(i);for(let i=cl.length-1;i>0;i--){const j=rn(i+1);[cl[i],cl[j]]=[cl[j],cl[i]]}
+  fd=cl.slice(0,tot).map((q,i)=>{const d=i%2?DS[rn(DS.length)]:['🐜','ant'];return{c:q,e:d[0],nm:d[1],ok:1,ph:Math.random()*6}});
+  got=mvs=0;gx=gy=tx=ty=px=py=0;an=null;au=0;dn=0;upd();m.textContent='Help Aardy find his food!'}
+ const upd=()=>hd.textContent='Level '+(lv+1)+' · 🍽️ '+got+'/'+tot;
+ function move(d){if(an||dn||!(g[gy*n+gx]&d))return;tx=gx+DX[d];ty=gy+DY[d];if(DX[d])fc=DX[d];an={d,s:performance.now()};mvs++}
+ function arrive(){const q=gy*n+gx;let hit=0;
+  fd.forEach(f=>{if(f.ok&&f.c==q){f.ok=0;got++;hit=1;upd();m.textContent=f.nm=='ant'?'Yum! Tasty ant! 😋':'Yum! '+f.nm+'! 😋';bp(f.nm=='ant'?520:700)}});
+  if(got==tot){dn=1;au=0;bp(880);if(lv==2)done(cur);const o=mk('div','ov','<h2>Tummy full! 🎉</h2><p>Level '+(lv+1)+' cleared in '+mvs+' moves.</p>'),b=mk('button','b pk','Next level ➜');b.onclick=()=>{o.remove();lv++;start()};o.append(b);s.append(o);return}
+  if(au&&!hit){const o=AL.filter(k=>g[q]&k).length;if(o<3){if(g[q]&au){move(au);return}if(o==2){const nd=AL.find(k=>(g[q]&k)&&k!=OP[au]);if(nd){au=nd;move(nd);return}}}}au=0}
+ function draw(t){x.clearRect(0,0,SZ,SZ);x.strokeStyle='#16130e';x.lineCap='round';x.lineWidth=Math.max(4,cs/9);x.beginPath();
+  const sg=(a,b,e,f)=>{x.moveTo(a,b);x.lineTo(e,f)};
+  for(let y=0;y<n;y++)for(let u=0;u<n;u++){const q=g[y*n+u],X=u*cs,Y=y*cs;if(!(q&N))sg(X,Y,X+cs,Y);if(!(q&W))sg(X,Y,X,Y+cs);if(y==n-1&&!(q&So))sg(X,Y+cs,X+cs,Y+cs);if(u==n-1&&!(q&E))sg(X+cs,Y,X+cs,Y+cs)}
+  x.stroke();x.textAlign='center';x.textBaseline='middle';x.font=cs*.56+'px serif';
+  fd.forEach(f=>{if(f.ok)x.fillText(f.e,(f.c%n+.5)*cs,((f.c/n|0)+.5)*cs+Math.sin(t/260+f.ph)*cs*.05)});
+  x.save();x.translate((px+.5)*cs,(py+.5)*cs);x.scale(fc*cs*.011,cs*.011);A(x,0,0);x.restore()}
+ function frame(t){if(an){const p=Math.min(1,(t-an.s)/130);px=gx+(tx-gx)*p;py=gy+(ty-gy)*p;if(p>=1){gx=tx;gy=ty;px=gx;py=gy;an=null;arrive()}}draw(t);af=requestAnimationFrame(frame)}
+ let ac;function bp(f){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),v=ac.createGain();o.type='triangle';o.frequency.value=f;v.gain.value=.07;o.connect(v);v.connect(ac.destination);o.start();v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+.18);o.stop(ac.currentTime+.2)}catch(e){}}
+ const K={ArrowUp:N,ArrowRight:E,ArrowDown:So,ArrowLeft:W},kd=e=>{const d=K[e.key];if(d){e.preventDefault();move(d)}};addEventListener('keydown',kd);
+ [['▲',N,2,1],['◀',W,1,2],['▼',So,2,2],['▶',E,3,2]].forEach(([l,d,gc,gr])=>{const b=mk('button','',l);b.style.gridColumn=gc;b.style.gridRow=gr;let iv;const sp=()=>clearInterval(iv);
+  b.onpointerdown=e=>{e.preventDefault();sp();move(d);iv=setInterval(()=>move(d),140)};['pointerup','pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,sp));pd.append(b)});
+ let sx,sy;c.onpointerdown=e=>{sx=e.clientX;sy=e.clientY};c.onpointerup=e=>{const a=e.clientX-sx,b=e.clientY-sy;if(Math.max(Math.abs(a),Math.abs(b))<18)return;const d=Math.abs(a)>Math.abs(b)?(a>0?E:W):(b>0?So:N);au=d;move(d)};
+ start();af=requestAnimationFrame(frame);window.__mz={move,get:()=>({g,n,gx,gy,fd,an,dn,lv})};return()=>{cancelAnimationFrame(af);removeEventListener('keydown',kd)}}
+function memory(s){const E=['🍕','🍔','🍩','🧁','🍟','☕','🍝','🍰','🥤','🌯','🍨','🥪'];let L=1;
+ function build(){s.innerHTML='';bl(cur,L);const np=Math.min(3+L,12),a=[...E.slice(0,np),...E.slice(0,np)].sort(()=>Math.random()-.5);let op=[],mv=0,ok=0,lk=0;
+  const h=mk('div','hud','Level '+L+' · Moves: 0'),g=mk('div','g4');s.append(h,g);
+  a.forEach(e=>{const c=mk('button','mc','❓');c.onclick=()=>{if(lk||c.classList.contains('o')||c.classList.contains('d'))return;c.textContent=e;c.classList.add('o');op.push(c);
+   if(op.length==2){mv++;h.textContent='Level '+L+' · Moves: '+mv;lk=1;const[x,y]=op;
+    setTimeout(()=>{if(x.textContent==y.textContent){x.className=y.className='mc d';ok++}else{x.className=y.className='mc';x.textContent=y.textContent='❓'}op=[];lk=0;
+     if(ok==np){if(L==3)done(cur);const o=mk('div','ov','<h2>Level '+L+' cleared! 🎉</h2><p>'+mv+' moves</p>'),b=mk('button','b pk','Next level ➜');b.onclick=()=>{L++;build()};o.append(b);s.append(o);o.scrollIntoView({block:'nearest'})}},650)}};g.append(c)})}
+ build()}
+function A(x,cx,cy){x.save();x.translate(cx,cy);const e=(a,b,rx,ry,c)=>{x.fillStyle=c;x.beginPath();x.ellipse(a,b,rx,ry,0,0,7);x.fill()};
+ e(0,18,34,12,'rgba(0,0,0,.18)');e(0,0,32,34,'#a8927d');e(0,6,18,22,'#ecdcc8');e(-6,-30,8,18,'#b9a28c');e(14,-30,8,18,'#b9a28c');e(6,-14,24,22,'#b9a28c');e(26,-8,14,9,'#e5cdb5');e(37,-9,5,4,'#e8a09e');e(12,-18,4,5,'#2a1a12');e(0,-6,36,6,'rgba(0,0,0,0)');x.restore()}
+function feed(s){const c=mk('canvas'),h=mk('div','hud');c.width=360;c.height=480;s.append(h,c);const x=c.getContext('2d'),F=['🍕','🍔','🍩','🧁','🍟'];
+ let bx=180,it=[],sc=0,lv=3,t=0,sp=0,pl=1,last=performance.now(),af,dead=0;bl(cur,1);
+ const mv=e=>{const r=c.getBoundingClientRect();bx=Math.max(34,Math.min(326,(e.clientX-r.left)/r.width*360))};c.onpointermove=c.onpointerdown=mv;
+ function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;t+=dt;sp-=dt;
+  if(sp<=0){sp=Math.max(.3,.85-pl*.07);const r=Math.random();it.push({x:24+Math.random()*312,y:-20,e:r<.16?'🌶️':r<.3?'🐜':R(F),v:130+pl*24+Math.random()*60})}
+  x.clearRect(0,0,360,480);x.font='34px serif';x.textAlign='center';x.textBaseline='middle';
+  it=it.filter(o=>{o.y+=o.v*dt;if(o.y>400&&o.y<450&&Math.abs(o.x-bx)<46){if(o.e=='🌶️')lv--;else sc+=o.e=='🐜'?3:1;return false}return o.y<500});
+  const nl=1+Math.floor(sc/10);if(nl>pl){pl=nl;bl(cur,pl);lv=Math.min(3,lv+1);if(pl==3)done(cur);else toast('Level '+pl+'! ⚡')}
+  it.forEach(o=>x.fillText(o.e,o.x,o.y));A(x,bx,428);h.textContent='Level '+pl+' · Score '+sc+' · '+'❤️'.repeat(Math.max(lv,0));
+  if(lv<=0){const b=best('feed',sc);over(s,'Game over! 🌶️🔥','Reached Level '+pl+' · Score '+sc+' · Best '+b,0);return}af=requestAnimationFrame(loop)}
+ af=requestAnimationFrame(loop);return()=>cancelAnimationFrame(af)}
+function whack(s){let L=1,sc=0,tm=[],alive=1;
+ function run(){s.innerHTML='';bl(cur,L);if(L==3)done(cur);const h=mk('div','hud'),g=mk('div','g3'),m=mk('div','big','');s.append(h,g,m);let tl=20,ls=0,tg=5+L*3,H=[],dn=0;
+  const upd=()=>h.textContent='Level '+L+' · 🎯 '+ls+'/'+tg+' · ⏱️ '+tl;upd();
+  function stp(){clearInterval(sp);clearInterval(cd)}
+  for(let i=0;i<9;i++){const b=mk('button','hole','');b.onclick=()=>{if(!b.k||dn)return;if(b.k=='🐜'){ls++;sc++;m.textContent='Got it! 😋'}else{ls=Math.max(0,ls-2);m.textContent="That's lunch! -2 😱"}b.k='';b.textContent='';upd();
+   if(ls>=tg){dn=1;stp();m.textContent='Level up! ⚡';setTimeout(()=>{if(alive){L++;run()}},900)}};H.push(b);g.append(b)}
+  const vis=Math.max(380,900-L*70);
+  const sp=setInterval(()=>{const b=R(H);if(b.k||dn)return;b.k=Math.random()<.2?'🍔':'🐜';b.textContent=b.k;b.className='hole up';setTimeout(()=>{b.k='';b.textContent=''},vis)},Math.max(260,640-L*55));
+  const cd=setInterval(()=>{tl--;upd();if(tl<=0&&!dn){dn=1;stp();g.remove();m.remove();const b=best('ant',sc);over(s,'Game over! ⏱️','Reached Level '+L+' · Score '+sc+' · Best '+b,0)}},1000);
+  tm=[stp]}
+ run();return()=>{alive=0;tm.forEach(f=>f())}}
+function spin(s){const D=[['Pizza','🍕'],['Burger','🍔'],['Pasta','🍝'],['Cake','🍰'],['Coffee','☕'],['Fries','🍟'],['Wrap','🌯'],['Ice Cream','🍨']],C=['#ff6b6b','#ffd166','#06d6a0','#4cc9f0','#b388ff','#ff9a3c','#f72585','#7bd389'],Q=['Aardy approves!','No take-backs!','Your tummy already said yes.','Plot twist: order two.','Aardy is drooling.','Trust the Aardvark.'];
+ const w=mk('div','wheel');w.style.background='conic-gradient('+C.map((c,i)=>c+' '+i*45+'deg '+(i+1)*45+'deg').join(',')+')';
+ D.forEach((d,i)=>{const l=mk('span','wl',d[1]);l.style.transform='rotate('+(i*45+22.5)+'deg) translateY(-98px)';w.append(l)});
+ const r=mk('div','big','Tap spin!'),b=mk('button','b pk','🎡 SPIN');b.style.fontSize='20px';let rot=0,busy=0,sn=0;
+ b.onclick=()=>{if(busy)return;busy=1;r.textContent='…';rot+=1440+Math.floor(Math.random()*360);w.style.transform='rotate('+rot+'deg)'};
+ w.ontransitionend=()=>{const i=Math.floor(((360-rot%360)%360)/45);r.innerHTML=D[i][1]+' '+D[i][0]+'!<br><small style="font-size:16px">'+R(Q)+'</small>';busy=0;sn++;bl(cur,sn);if(sn==3)done(cur);r.insertAdjacentHTML('beforeend','<br><small style="font-size:13px;opacity:.8">Spin #'+sn+'</small>')};
+ s.append(mk('div','ptr','🔻'),w,r,b)}
+</script></body></html>
